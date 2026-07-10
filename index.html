@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ICP, Prospección y Funnel Comercial | Administración de Edificios de Oficinas</title>
+<style>
+  :root {
+    --red:#c9002b;
+    --red-dark:#940020;
+    --black:#050505;
+    --gray:#85878a;
+    --gray2:#e8e8ea;
+    --light:#f6f6f7;
+    --white:#ffffff;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, Arial, Helvetica, sans-serif; background:var(--light); color:var(--black); }
+  .deck { max-width:1180px; margin:0 auto; padding:28px; }
+  .slide { min-height:660px; background:var(--white); margin:0 0 28px; padding:54px 62px; border-radius:28px; box-shadow:0 18px 55px rgba(0,0,0,.08); position:relative; overflow:hidden; }
+  .slide::after { content:""; position:absolute; right:-90px; bottom:-90px; width:260px; height:260px; border:32px solid rgba(201,0,43,.08); border-radius:50%; pointer-events:none; }
+  .logo { width:360px; max-width:52%; height:auto; display:block; margin-bottom:42px; }
+  .brandbar { position:absolute; top:0; left:0; height:9px; width:100%; background:linear-gradient(90deg,var(--red),var(--black),var(--gray)); }
+  .kicker { color:var(--red); text-transform:uppercase; font-weight:900; letter-spacing:.12em; font-size:15px; margin-bottom:12px; }
+  h1 { font-size:58px; line-height:1.02; margin:0 0 20px; max-width:960px; letter-spacing:-.04em; }
+  h2 { font-size:42px; line-height:1.05; margin:0 0 28px; max-width:980px; letter-spacing:-.03em; }
+  h3 { font-size:24px; margin:0 0 10px; }
+  p { font-size:20px; line-height:1.45; color:#282828; margin:0 0 16px; max-width:980px; }
+  .lead { font-size:26px; color:#333; max-width:930px; }
+  .small { font-size:16px; color:#555; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; margin-top:24px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:24px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; margin-top:22px; }
+  .card { border:1px solid #e6e6e6; border-left:7px solid var(--red); border-radius:20px; padding:24px; background:#fff; }
+  .card.gray { border-left-color:var(--gray); background:#fafafa; }
+  .card.black { border-left-color:var(--black); }
+  .card.redfill { background:var(--red); color:white; border:none; }
+  .card.redfill p, .card.redfill li, .card.redfill h3 { color:white; }
+  ul { padding-left:22px; margin:12px 0 0; }
+  li { font-size:18px; line-height:1.36; margin:7px 0; color:#2c2c2c; }
+  .pill { display:inline-block; padding:9px 14px; border-radius:999px; background:rgba(201,0,43,.08); color:var(--red); font-weight:800; margin:5px 6px 5px 0; font-size:16px; }
+  .quote { font-size:30px; line-height:1.25; font-weight:800; border-left:9px solid var(--red); padding-left:24px; margin-top:32px; max-width:940px; }
+  table { width:100%; border-collapse:collapse; margin-top:22px; font-size:17px; overflow:hidden; border-radius:16px; }
+  th { background:var(--black); color:white; text-align:left; padding:14px; }
+  td { border-bottom:1px solid #e8e8e8; padding:13px 14px; vertical-align:top; }
+  .big-number { font-size:74px; font-weight:950; color:var(--red); line-height:.9; }
+  .footer { position:absolute; left:62px; bottom:30px; font-size:13px; color:#888; }
+  .process { display:flex; gap:12px; align-items:stretch; margin-top:26px; }
+  .step { flex:1; background:#fff; border:1px solid #e5e5e5; border-top:8px solid var(--red); border-radius:18px; padding:18px; min-height:145px; }
+  .step h3 { font-size:20px; }
+  .step p { font-size:16px; margin:0; }
+  .arrow { font-size:34px; align-self:center; color:var(--gray); }
+  .metric { text-align:center; border:1px solid #e5e5e5; border-radius:22px; padding:24px 18px; background:#fff; }
+  .metric .num { font-size:46px; color:var(--red); font-weight:950; display:block; }
+  .metric span:last-child { font-size:16px; color:#444; font-weight:700; }
+  .funnel { display:grid; grid-template-columns: 1.25fr 1fr; gap:24px; align-items:start; margin-top:18px; }
+  .bar { height:46px; border-radius:10px; margin:11px 0; color:white; display:flex; align-items:center; justify-content:space-between; padding:0 18px; font-weight:900; }
+  .b1 { width:100%; background:#050505; }
+  .b2 { width:82%; background:#333; }
+  .b3 { width:65%; background:#666; }
+  .b4 { width:50%; background:#85878a; }
+  .b5 { width:38%; background:#c9002b; }
+  .b6 { width:24%; background:#940020; }
+  .note { background:#fafafa; border:1px dashed var(--gray); border-radius:18px; padding:18px; }
+  @media print {
+    body { background:white; }
+    .deck { padding:0; max-width:none; }
+    .slide { box-shadow:none; border-radius:0; margin:0; min-height:100vh; page-break-after:always; }
+  }
+  @media (max-width:900px) {
+    .slide { padding:34px 28px; } h1 { font-size:42px; } h2 { font-size:32px; } .grid,.grid3,.grid4,.funnel { grid-template-columns:1fr; } .process { flex-direction:column; } .arrow { display:none; } .footer { left:28px; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide">
+  <div class="brandbar"></div>
+  <img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA5EAAACUCAYAAAAK962RAAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nO2dTXbTSteFd7Fu33ztNOJ3Ak5uy03ECDAjiBgBYQQUIyCMAGUEhBGgNN26iSdwnUbal4ygvoaOwDgqqfRbKmk/a2VBZFl17Mjl2nX+lDEGhBBCCCFTRykVlTy8N8bsBzKFEEKCRlFEEkIIISR0lFLnAJYA8n/zn9MGl3sCcCf/TwH8lN/vjDE/WxlKCCETgCKSzI6KnegQ4e75CJAF7EvH04NbiDq+vuBeVx8opZbIxMtYCX7OkPc4QiYYzwG8GnD4B2SCMgWQGmPuyk8nRTw+Pp6fnJw0eu8eHx+XJycn+45NIoTUYPIicqtW0fGxtdmlw1tCxoJSaso3/a38mwLYI1sspr6MmQtKqZcA/qvxlC/GmMu+7OkDpVSK6oX6E4Bo7otqpZQG8NG3HSV8MsZo30bURSm1QSYcN2jmXeyLJ2Rz7g2Am6ltpDw+PnbynXlycqKOrrs/OTlZNrBnCSA5OTmJurCLENKMv3wb0CVbtXqJ7Mtlg2xnsvBLZqtWwO9JPwWQrs1u1oseMhleHf0LpRQA3OP3zvnd3Bf5PRA3OD8oEenIAkCqlNpw84J0gVIqRvad/sazKWUskNn3BsBXpdQ9gARAErqgfHx8jLq81snJSSr/XwI4fXx8jE9OTpKal9LI1niEEI+82KqV3qrVz61aJVu12vg2qAlbtYq2anWDzBPwFdlEXrVLmU/6nwH8s1Wru61aXYoQJWRqnAG4QPb5+EcptVdKJUqpjXjRSDvqCsKFLI6nyALAjwm/PtIzSqlzmZ9+4vd3ekicIVtb/KeUuuFnoZBI/tV1nvT4+Jg7CxYiRAkhnngh/y6QLTC/hSQot2p1vlWrFMAPtP+SySf9vQhrLqzJlDmFfOZxsNChoKyP5Ng2Ca2Lu7VkdHyVsE5CnJA56A7AP8jmp4Vnk7og907+VEppyeUMiWVP18o9iac1vZ2X+H1f1HkeIaRjXhQcOxaUV1u1GlXYwFatXm7V6grZF03XyfQLZLks+61axR1fm5Cx8gbZjv9/uYfSt0EBETd83ispVjNlPiqlEt9GkPGilHop4ir3Op75tqkn8rXFvzLHLv2a40wK4LXl577g/OuS89OD86KD/+sa9sQH/5/6/EnIqKnKiVwAeA/g/VatHgBcAbhZm92+b8NsiKBN0P8XzQLAVxGSsc/XTMjAXAC4UErln/ng83r6Qjy3Fy0ucYnpeyQvZMG84X1EcuSzc4k/PUtzIZ9jrwHoMVfKlQqo+6LHHh8fiz7P+zzvsYLDNdwrl2qrj4+PMf6M+qCIJMQjRZ5IG6fIwj3/3arVjY9wV6m0msJdQD4hq1Z5DeATgC/ye9HumY1XAO5CCO8lpGPyz/xeKXUV0M75kLQtjjOXnNRXyAruzOG1kgokzHmPzDM3NwF5yAXC80y2xhK+qh2eejzfDtnWhRByxAtkDXTr8gZZuOtg+YPiEfyB6i+cBwAfAPxvbXYv12YXrc0uXpudXpvdpfx+DuD/ALxFJjCrWCB7vbr5KyAkWPKIhNktdhyIWz5/gaxIxBw4A3A3gxBeYkEKee1B8XjMBbLPhp7JRkvRHHAhRXMKEeH5zIHw+PjI+YQQT7xYm90VgP8hE151PHRA5qn4COA/KcbTy4dZBOTXitMeALxbm91ybXZXVeGna7P7uTa7m7XZxcgE5SdknssyPm7VKnEympBpku+cX81ksWNF8ka76FU3xVYfNk6ReSS58JsRSqml9Bn9hnH1dxwTec7k3Qxy0iPL8bK50PYY5xJCPPECANZmtxfhdY7mgvICWauMtMvQTxGmVxWnfQFwvja7pMkYIig1ssphXypOv6CQJATvkYW5at+GeCTu6DpnMxNVC2RtZmLfhpD+kTniXzD00JVTAN+kYvZUN+ps811cdFBaedgq8EftzSGENOFZTmSBoPyCzMvnyiv8DnWN2xi3VaslshxIW9jLEzLv4+Xa7FoXbBAxeYmsiljZa6aQJER2zqXnZOTbmCGRkN4ue9fNyRuZ81UpNcfXPQuk1+MdMu8aqc8bZBt1k/JKSsiqzRt9KsVzjtEll5zTBhwho6K0sI4Iysu12S3hnj+Yc4qsuul+q1aXDfMmb1AuIKOm3scy1maXIpuYvpecRiFJSMYpsubyyYR3zo+JO77eXArsHPOZLUCmh2wOpJhuu46hWGB6Xsmo4vE/NpZEdJYJad5jhHjCuTprQf6gq3fyV4XHOkV4pIiNbXLIBeSdow21Ea/kBtlrtXEh/SoJIVlI++R2zi3EHV9vTgV2jrmY2CJ5tkjPxxtk3/ksnNMdbzCdolRVr+HsqHprZQsYS7VXQkjP1GnxAeB3/uCBd/LW8al50vi+qsqp5EGWhcBs+hSQh0iu5LuSU963DdslZELkO+eTLbzTYUGdY3QP1wyFN2ALkKARgZOi2zBv8ptTTCOXOHI459AbGTucPwVxTUhw1BaRh4h3MkKWO+ka6rpAVuW0LGeyzLv3QcJNB0NCZsuE5FVflWkJCZT3mG4Vzrin657OLbf0CLYACRTZWEnB0MIh+Bp4CLhLgaU3j4+PS8mPdNmwi1pZRAhpRCsRmSO5kzHcW2UAf+ZM/grjEmFpm2S+S0uSwakQkgsAN0P0yyQkIM6QCcnYtyFd0UNBnWPiHq8dAmwBEhjy+f4Ghq8OyYVS6i40z72lp6Ot9oTG84JjDyiuoM/5ghAPdCIic45aZdQRk9+kNUgEe0jXEzwvsERI2jyup5h3OBohRSyQ7ZxPJXc47vn6F6EtDHuALUACQTxiVT2cST/km3QhCagiW69Q3FJug+ee7QRAUSrTqRTgIYQMSKciMqehmHwF4AfsoQu6izYebRGPqy0P9L0IYULIn7yfSPGUeCJjhABbgIwYEZAXvu2YOaEJyej4wMnJSYriFKYiz3aCYhEJ0BtJyOD0IiJzGorJIu59hbFa2MBenTZhWCshhQRdPKXHgjrHUDj9hi1ARggF5KhYIBwheWzjPQCcnJwkqF4fXp+cnOxPTk7uLOdGra0jhNSiVxGZ04GYHNWiSjyitnL8DGslxE6+cx6ikIwHGmfuBXaOYQuQEUEBOUpGLyQl3PQ4PPXQq1jlKEgsz8uJ6ltFCGnDICIy50hMulZzBUY4OUiLEVsPyfdbtVoOaA4hIXGGrJ/kaBc8xwxQUOeYeMCxQiBoL/ZUoIAcNWMXkkV2pQf/T0qeey9hr0XPK7s+IaRHBhWROSImY2StQVz6TOYtQaJeDauJCOKihHCgfEIkZO6MfcFzTDzweCyw85zQ8r8mBQVkEIx5Xo0Kjv3yKJ6cnOxhdy4ceymLPJGLx8fHZRPDCCHN8CIic6Q1SAR7iedDTgH82KrV1chyDmPL8VdjE72EjIx8wbP0bIcLsYcxRxXGPxIoJD1AARkUY51Xn31mJb/xkKKQ1ifJmTwkdR2DENIfXkXkAVGNc98DuBuLQJOw1qK+RQBzIwmpYgFg1PluAxbUOSb2MGYI5Ivk2Lchc0DeZwrIsBjjvBod/f4sCk1E5fHxZ8Ly5OTkJ4qLGx6PQQjpEe8icqtWG9RvUjw2r6RGcbEgeiMJqWbsxXZ8eQRPRcCS5+T9R2PfhkwZuf/YBzJMzmD32A2KhJker/NsrTqSit/Lnk9PJCED4l1Ewl7l9B7VVVzfA0i3auV14pBqrbbKYnpAUwgJlTMAN76NOEZCwl55NCH2OHYIfGULkH6QkOHEtx2kFWcj+XxEBcfSohMldDX3Mn6XXMkiikSkz7makNkxZhEZI6viWpUveQbgn61a+c4fukJxeMUrVmolxIlXI1nwHOJ7XnkzwtymsXGhlEpG7MkODnkvE9SPEiLj42IEHvuijX6bJxL4vXlR1vYjLTr4+PhIbyQhA+FVREqoZ9GX1MPa7O6kiusGwFtUeyU/b9Uq9RXeSm8kIZ0whgXPIbFvAzAOG8bOBcYdEh0aCZ739CPh8tVzMarjsZ9KPIyAbMoftfX4g5LHKCIJGQhljPE2+FatrpCFpB7zZW12l0fn5jujVb3angBs1maXdmFjHcTGPZ4L4ycASxGapALxKkfI3stEihd1hlLK301PXPnbGNPp370uImbHkA/2YIxZ+jZCKZVi/OFi9wDiEdw7GsBHnzZU8MkYo4seUEpdAvg8rDmDcYvMg7WXn0MiZNFPEfwU0uqbBwDnxpgg1iGPj48vpYAOIWSk+BaRdyje7fzbJhykEE+C6jCbD2uzKwuF6IWtWmkULx7erc0uGdaasBDPdII/v8CfAJyvzW7f1TgBichPluMvke22nmO64WbeFzwjE01vjTFec0ZH9n6U8QQg8ikkQxWR4q1KMa155TuApM7nR0LIY2Th7FN6L66NMbFvIwgh08CbiBSv3X8FDz2tza40JElyDBNUL2i+A4iH9ACKbf8WPHQrPTHJEQ5/z09rs9NdjReKiDTGqKpzZNEXI8stntru+XdjjJfqpLKILPoc+8Lbe5ETkIgEMiF5aYxJfAwesIi0beyGyDUAbYzZt7mIeGY1piMmvW9IEUKmgc+cyMhyPK164trs9iLIbJ6anDcYuHqreMyKigGxwM4RW7V6KSHN/yKcxemoMMbcGWMuJdzxHYqLO4XKG48tLnwX1DmGBXbqwRYgNRHhOwUBeQ/gtTEmbisgAcAYc4UszPW67bVGAotQEUI6IUgRmSPeqdcoL7pzhkxI2sbrg8RynD3fBMl73KM4J/aYtFdjJoIxJjkQk1WFqELB14In9jBmFbFvAwKELUAckA2KMXtOXblGFsqcdnlRY8xPCQN1KfI3dhYor3pKCCFO+BSRNu9gWuciUkBniSxh3sYCwI+tWsV1rt2UtdndoPiLZpDxx8xWrSLJhf2M6vCgJ2S5pGnvhk0ICeFboro9TggsMHCvOvFejTF0bWze0VBgC5BqEt8GdMA78T72lr4iYaARwheSF0qpyLcRhJCw8Skii8IXn5pU4pRWIBGqw1u/btUqqXv9hhTlHJzNNaR1q1bLrVrdAPgBt5Cpa2QVbZNeDZsosnO+QeaVDJ2hw1rjAceqw4LhmY1hCxALck+Fnk7wbqj8VynYtEQWNhsyiW8DCCFh40VEluQotqqmJ+GtVeEmF1u1SgboJ2lLXI96Hnd0SMXaO1S3ZwEyj/Lfa7MbtCDSVJGF1d8If+f8aggBIGF9Y15Qx74NCJgzZEJy6dmO0SCfKe3bjpYMJiBzxNsZIex59VSKBhFCSCN8eSI7CWUtQkJJI5TvEl4gy5PsbVEqdhQxm7zIrVpttmq1R5ZrUxUe+IAsdDXqui/k3JGd8wiBL3gwTDjn2BdVryiCWnEG4M5z4/UxcYmwqzoPLiBzJiIkNb3zhJCm+BKRS8vxTsSDiJAI5XmSecGdPifQopy0qMfxRoGErqYAvqF6gfKELAz5nKGr/TERIXk5gICKe75+F4xd6I6dBTKP5Gw29IoQ8RDyvXTtS0DmyLwa+7ShJQuEfQ8QQjziS0RGluP7rgY4yJMsK8t9BmDfYwuQtODYYsiWI0MiLTs03Ft2fEcmHjVDV/tnAkJygR5D70ZcUOeY2LcBE2AB4NvMc0wvEcb9XsQ9RiJ+pNhOVT2GMTPE5hwhZIKMyhPZRxjj2uxiAB9KTlmgv16SqeV41MNYXpHKt3u4lYm/B/B6bXYb6atJBmICO+cXPS544p6u2zUssNMdX5VSc2x3sETYLT16rcJaF2OMRriFdnrdnCOETBdfIrIoxLG3CXhtdlcor1LZi5AUUVzk9Ym6HMcnW7U6l9DVr3Br2fFhbXbnbNvhjwnsnOuuLxhAQZ1jYt8GTIj3M+wlGXIo7yfZDBsbsW8DWrBhbiQhpC6Di8gSobbvc1zJt3sNeyhfXx7Joi+74MNZJXT1CsA/cFt8f0HWsmOOu/6jQ3bOy3KGx0wf3kjd8fX6hgV2uuVCKXU3o4V0qGGsDzJ3jQ4RtqFuzjE3khBSGx+eSNuXdO87i+L9ijCskEwLjp2G3C/yIHT1vcPpecuOS+Y9jo4Y4eZH6q4uJMIhRM+M9m3AxGALkPET+zaggitklcZDhCKSEFILHyIyshzfDzH4QeXWoYSkTRwvO7r+YNQMXWXLjpFjjNkjXCHSZfjVBmF6ZhiC1j1sATJebo0xqW8jypA8Te3bjoYw15oQUgsfInJpOb4fyoCBhaRNQEUdXHsQGoSusmVHIBhjrhBmWOsC3XklQt2BXyBMD+rYYQuQcaJ9G+CCtB2hN5IQMnlGIyKHLrQylJAsqT66bHPdoWgQuvo/tuwIDu3bgIa0XvCIx+msA1t8wUVfP7AFyLgYvRfyCO3bgIac0QtPCHHFh4gs8mR52bVzFJI3W7VqGzJW5OlZtrxmrzQIXX0roav7vm0j3SKLs7J+qmPlVCkVtbxG6CKMi75+mWsLkLGhfRtQh8C9kbFvAwghYTCoiPRVmbUMByF5iswj2UZIFnnlRtlOoEXo6k2/lpGe0b4NaEjc9IkBF9Q5JnQhPHbm2AJkTDwE5oXMCXXzIfZtACEkDIb2RC4tx9MBbXiGg5A8Qzsbgygss1WrDTJbGbo6M6TITojeyDYiMNSCOsewwE7/zK0FyJjQvg1oSOLbgIYsmA9MCHFhaBFp80R6F1kuQnKrVknDyxeKrK1aRQ2v1ylbtVpK6Oo3ZJ7XMhi6Ol1C3Dlvs+CZigePBXaGIW8BQiE5LEFGuUil1hA35gDOJ4QQB4YWkZHl+H5AG6w4CMkLCfWsi3eRbGOrVhrAv2Do6uyRZtkhVmqtveCZQEGdY6YiiMfOGYA981AH41rEWKiE+l0Z+TaAEDJ+hhaRRULlaUx9BMWWuOSU91KxtAu8LUS2ahVt1WoP4KPD6QxdnQ+JbwMa0GTXfGqi66yDIkPEjbwFSOTbkBkQqggDABhjbhBmgZ1TbpQQQqoYTESWFNUZjYDMEU/bu5JTvtZs/bG3HB88LEoK59wA+AGGrpIjpKqgzRM/VhZ1FvQTKqhzTOzbgBmxAPCDLUB65UlEWOiE+hoi3wYQQsbNkJ7IyHI8HdAGZ9ZmlyAL37SRbtVq6XitfQcmtWarVpfIBO0bh9MZujpfQvybRzXOnUpBnWMumK83OF+VUtq3ERMl9W1AR4Q4nwLT3GgjhHTIkCIyGE9kztrsNOyJ8V30kBwkXOSg5+NnVC+ebwH8zdDVWRPioieqce7UQlkPiX0bMEM+sgVIL4Q4Dz1D2pOEFt0BjLQNGSFkPNATWcHa7GIA95aHz9CuomWvXgMJXdVw6/n4BOCdhK6OVtiT/pEQstAWPU4LngkW1DlmygJ5zFwopVi5tVtS3wZ0SOrbgCYw75cQUsYgIlLCPovy7+4D8XZFsCfHX3RYaKczpH3IHdwK51wDWEoILyFAgF4AxwXP1EXWKRd+3ngFtgDpigfpXTsVgptPBRbXIYRYGcoTaYutTwcavxUidDewe2euHArtDNI6oWbhnHsAr9dmFwci5slwpL4NaEDpZ3DCBXWOiX0bMGPOkOWdc/HdjtS3AR2T+jagIbyPCSFWhhKRkeV4OtD4rZEQT5sXo4v8yNbUKJzzBODT2uzO12aX9m0XCZLUtwENqFrwTLWgzjEssOOXBdyKlxE7k0qpEK9qaCkCAEUkIaQEisgaSLjnF8vDp2iXH9mYrVotaxbOOZeiQYQUIoue0PqbVS149BBGjITYtwGEtGBSIlJIfRvQgCnnjxNCWtK7iJTcvCJhE0o+5B+sze4S9kI7F1u1GjRcTgrn/Au3wjns+UjqENpCzrrgkTzBqvDuKTH13E8yYaSi6dQIbT4F8KsYGSGEPOPFVq2irVqlW7Xab9XKyL9dLkBsoirURHOgPD8yce0f2Qb5u7kWzvmCrHBOyO85GZ7gFj1KqaXloXg4K0YBC+yQULFt0oZOcPOpwNB4QkghL5CFmr7C7136UwCft2qVdDTG5ESkePJiy8MLAElfY0vhnCtkhXOqQk0ekBXOuQzR60u8k/o2oAHL4wOSH3gxvCneoTeShMhUv6v2vg1oCD2RhJBCysJZLyRUsjFSsbQohOwp9F6E4tWz5Ue+KvDmtm7ce9C2473D6Z/WZrdk4RzSgr1vAxqwLDgWD2zDWHhT4pklZKykvg3oA2NMqGseeiIJIYVU5UR+bBmaGVuOB+uFPELDHnqjuwprrdm24xbA3yycQ9oSaJ+2ZcGxOXvkYt8GEEJ+EVqxMqB4TiWEEKfCOrrF9ScXynqIhIjGloc7CWuVQj17uLXt+CCFc0Ld8STjI8RFzy9mWFDnmNi3AYTUJPVtQI/sfRvQgKVvAwgh48RFRF408ahVhLJOQkQCv/pHfrI8XBTW6sSB9/Ebqtt2fEfWtsNLixEyafa+DahJdPR77MGGMXGqlBq0YjQhxMpU8z0JITPkUER+QiZGimgihGLL8ckIyBwJHS0La7Ulpu+LDtb0Pr5dm92GbTsI+ZMZF9Q5JvZtACEEQLgVWgkh5Bm5iHwQIWQTi012smPL8cmJSCG2HF/A/pr3h79s1WpZ0/vIth2kb0Je9MS+DRgJLLBDgmGiPSJDhtVZCSGF5CJSA79aV9wWnHda4k17hnjSikTQpEJZD6kIa63MyZKw1ztUex8f8Nv7yNAY0jch32NzLqhzTOzbAEJIkFRtaBNCZsoLAHdrs0sOjiXFp9ZahNjOtV17ElSEtRbxU7yPKYDPqJ6svyDLfZykECekK1hQ5xmxbwMIIYQQMh1eFAgSm0BxCmmVIjw2b1riZlbQ1PF+nCPzPlb1kHwA8Hptdpf0PhLiROzbgJFxqpSKfRtBCCGEkGnwrDqriBRbSOvS4Zo2EXU/h9YTa7NLAVw7nn4Bd+9j2sIsQmYDC+pYiX0bQAghhJBpYGvxkVqOR2UX26rVS9gXKnNqP3GJrHJqG+h9JKQZsW8DRsorFtghhBBCSBfUFZFVxXWsBXUw3aqszxDRp1tcgt5HMhZe+jagASyoY4fvDRk13OgYHUWRaYQQUiwiS8RLVHE9bTmezM2btja7K2TexDrQ+0jGRmjl3c/BgjplxL4NIKSCpW8DemTp2wBCCOkKmycSKN59OrOdvFWrGPbF25xCWQ+Ja5xL7yMh7fFZjr5OZWZfLFhghxBvLH0bQAghXVEmIguL4GzVKrKcry3Hr6X/5KyQ/FDtcCq9j2TMLH0bEAjf0S6EfUhi3wYQUsLStwE9EmJ6ACGEFFJbRKIgvI1eyD/ZqtUGwB7VrTu+g95HMm4YGupGYoy5Qf0Qdh+wwA4ZM0vfBvSINZprxKS+DSCEjJMXJW079pbjRedry7m3c2jrkbNVq5dbtboB8A1uYXV39D6SsUKh4cyDCEggnF64LLBDxsokvXWcTwkhU+MFgHirVnvxnv2ixDv2hydyq1aXsHsrdFsDQ0HCfO8AvKnxtEsJeyVkjCx9GxAIieX/YyaWfpqEjI3Qinm5svRtQEP2vg0ghIyTPJz1FMC3rVqlR57JotCsXxN8Rd7f7VzCNLdqpQH8QP3QvwXoESDjJfJtQCAk+X+MMXtkYepjZ4GsJRMhY2OqIjLybUBD9r4NIISMk+OcyFcA7sS7CBRPHodhmhr2sM24jWEhsFWr5Vat7gB8bHEZeiPJWJnqYq5LrkU4HhJKT1xuYJExspiol3zp24CG7H0bQAgZJ0WFdRYAPktu377oSVu1irZqdQ7gveW6k6/IKsWE7tA+UZ7eSDJWKCKrSY4PGGMSAE+DW1KfM6UU/8ZkjEzxvox8G9CEgk0yQggBUF6d9Q2AC8tjL2HP/XnChHMhD4rnfEV58Zx7uFdqjNvaRUiXSBEIVmYt58EYk1oeSwa0ow3cwCJjJPJtQJeIZzXE+bSoXzghhAAoF5FlJLB74K6m6oWsUTzn09rszuH+pXEqnk1CxkLk24AAKGtfFEpro81EQwdJ2EzNExn5NqAhe98GEELGywtk+Tt1e5vZPHAPa7PTrSwaKY7Fcx4AvF6bnRbBWQd6BMiYiHwbEACJ7QEJAQthF58FdsgYiXwb0DGRbwMaMpsWbYSQ+vy1Nrs7yW+8gj181ZW4vUnjQore3CArOlTGdwDxQd9H207qd2RfKMdC/GyrVtFcKtqS0UNhUc61Maaqx2uC6nljDFwinPBbMg8WSqlzY8xUREyo8+lU3n8CQGu9REWBJ611OoQtZPy43C9/AYAIn3irVimyXL8mfJmaABJv4g3Kcx+fAFyuzS45Oh5Zzs8LFhUVJYoBpO4WEtI9Umyl7J4nDqLLGJMopa4w/vfybGILdjINIkxAxIScX16S803CJEZ1NwE1gB0kDGJU3C9/5ESKEPob9SsLPmBixXS2anWFLHy1qnjOeYGABOwiMoU9X+qC7T7ICGBodTllBXWOSXq0o0um8Devm5ZBxk3k24COCNULGUI4PiHEI38dH5Dw1giZ2HHdQT8M4wyarVotkXkLq1p3fFmbXeHCS8KDi967h7zo0FatvqO4QE+McIpykGkS6qJnKOp8Pq9gb4U0JjZKqZcOIbpjJkZ274bwfpNq3kzgngTCTfNJfRvQBK11jGY9OVNfoZxa6w2aFZPyZjMhQIGIBGoLyU9TCWPdqtUGmeegKnx1U/GabYvww+ckKBaRl6CIJJ5QSsUYf/ilbxLXE40xe6XUPdr3k+2bBSawgWWMuVRKpaiex0kY5N/JQSKhrGP/7NtIfRvQkBjNctFjNBOfXZCg+XyVdmcGIfWwtvhYm90dqkOcJlONVaqvfkP5B/kWwNJBNEeW4zf5f9ZmZ6uKeyqeTEJ8EPs2YOS4FNQ5JhRhNoWQVhhjbpDNwfeeTSHtCT0qItTP1NMM8yFPtdaDr73EC8kNLxIkVhF5ULG1jNOtWoU6SQLIqq9KQaGqZONPa7OLqsJ2JafRtguWHv2eWM4L+j0lYSK75iFUE/VJ0uA5N6ifZ+6DU6VU5NuILpAiQRGyatgkXN4E3sc0VBF8U33KJL7lipcAABcmSURBVPGx9oo9jElIJxSKSAnrTOG2O/I5VM+ZhOzuUb5wfgDwdw2Pa2Q5fl8gQBPLuaF+8ZCw0b4NGDl1Cur8QjyXoSzKYt8GdIUx5qcxZgPgg29bSCti3wY0QVIDgqzKivmGSG601oNtWkgLhaK0JkKC4I+cSPGiadQvTJCgWVKwN8SD+rnitOPejy7YBGByfGBtdvutWt3iuYhdbNVqIyGvhPSOeCHb9omdOm3CUrvowzsEF0qpywkUM/mFMeZKKXWH6nZNZJyEWicg9m1AC+a69lhg2DzceKBxcvZg1V3izh4V98tfwC/xuEEmIJvsnJ1t1UqHkB8przVB9e7Ph7XZNfnicimqc0iCYk/oBvOdyMnwaN8GjJwntFhYGGPuAimwA0ygwM4xxphU+p+6VN4m4+JUKbWRXNcgkLDwUFMDvk9pE6kBl5ioiNRaJwi4UBUZFpf75cVWrWIA/wH4inahFx+lPcZokbDbFOUC8gnA6yYCsqK1h61psu2LkT0jySDIgicEL5lPbjpYWIUizCaZk22M2SNLN7j2awlpQGj3pPZtQAsS3wZ45myIAjtSUCfUcGdCAGQ5kcsOr5d0eK1OOcjzLNuFdq2+aiO2HLfuoEqorK34Q9TQDkLqoH0bEABdCEAW2PGM5EnGAN75toXU4lUo92TgXsinkDy+PTLEpkU8wBiE9Ephn8gjviALrXTZMXk1xly+rVq5NPz+1EE4rnM+5BE3KPaOMqSV9IpS6hLhLniG4gnARinVRcGrnwgjLy/GhItrGGMSyZNMEcbfg2QbOSHUXtC+DWhB4tuAkdBrcUMp3sOCOiR4ykTkA7KiMqmEabq63a8wEuHjmP/4hOx1trK55D0qC2XNuUEWTnwMq7SS3pBiOtqvFUGwQHULoKlxoZTSEgI6SSRPdYnqCBUyDs6UUrExJvFtiA2pyBryplwoIfdt+Y7ydeFCax1LTlgfxBWPPyH7W8zte4cERpGIfACg12aXNLzm6Vat4hbP7wQRdQnKFwf3ADZrs9t3MKQt/KFSnK7N7udWrYomNVZpJX2SgF4YYifGxDcZJM/1XCnlEq1C/HOllOoiP7lzpJ9lyCLs+5Q3jY6wRX8dEqM/z2xVuOzk1nzifc0jCaKK01N5TtqfRd1w8LoOX99PAHfyeNrDWMCf7+GdjLnXWu+7Gs+FXETeihFpTcFi283R8BgWIfmPCcoXyNcALmu27yijaShrjm1SizDBCYX4RSmlEfaOOemfGBMXkTnGmEsJb73CPDZWilpLhcAC2XfqGKN0EoR974QsgOtii/465JXWetn1olxrHaE6su8GPdTEkLFLr6u11h2NdS5jbZAJnzqfjY9yDSBzbOUtmm601p2s2cteZ9V7oLWO8ft1lf4t5VK3+G3/vqad58i+iyM4RMxorZ8OxmqlHVzul78c8wDvUPyFYxM+3ryRW7XSqA4BaNq+wzbmBvWrsh5TFtIaWmU6MmIk5IphMqSK4FortOEgT/IG06+amOcXhih63oztvpR86ZBz3G6NMalvI4ZCa/1Ta+3ScukS3a+/4orHn7TWN1rrPtZ9Eaq/+3WbAURgXaK7FIFT+XkD4KvW+jobprW4L3sfdOHBTBFeov68+Up+Pov9l1ViWAScRv3NvgWyavsXco9ftvCGRqi4X144Xsj2YvcAPlke047X7oStWr3cqlWC8hfcuH1HBbHluPM44hG9L3jodOytU0g4SK+8Oe04k3bEvg0YEmPMHTJxZauYPRV+Iux5IJF8Vu/InJr4tqMl2rcBHkgczom7HFDCEavaaY1mc6QOWuuNCLuv6DfH/ALAv115TIs4bvGitT7XWt8h0xdtN94uANzZ2shorV9KLu4PtI8WOQPwQ4R9L7iKyDKuUFy2/lR6UPaOFNBJUf7hvAdw3qJ9R9nYth3IupOB7fyo5nUIeYYsdlKE6X0gfngzlsX6UEgbkA3sG6RTwfbdHQILADeSh+gNGT9B2HPqrLyQB7iszxYdL8BdrhWciBTR8w3DRnB87LHw0a95Rf7+KboVxqcAUtlU+IUIyzt037f7a19CsrWIFA+abUdTt71+FVJAZ4/yP/A1gKijAjrHxJbj3xuMZ5s8xpj/QQKCApK0IPZtgA+MMRrAW4QrtEqR4jQheyPP4LENjQjIFOFX9tW+DfCBeM2Kor+O6XL9FVc8/tQ2j21oRMh1LXpcuehJSC6BzLuKzLPax7opz++GjJWv0foS4l8lRLZTXEXk3nJ8Kf8mlsdPt2oVuZtTD/F0pij/A39Ym13cYQGdYxpXZT1G8ieLFixR3WsRkiP5OikoIEkzYt8G+ELy7iK4LTaDQ4Tyg287WnCmlEqG9khOSEDO1QuZkzic80ZrvWw7kIiEqvslNAGp4U9A5lz04GVbyt8r6fi6x7zRWkdyf6Xof42WdH3BTkSkeNyuLefEdQxyZatWlyjfIXgC8LaH/MdDGyIU7xo8tSgqlBYcW4jHlZBaSBXWb6CAJM05lY2IWSJ5khHs33GhE/s2oCUXANKhhOSEBCTAon2J43lxB2O5vNfBiEgRPnXvn1tkaQJvAbwu+Pkgj9/WNafm+VUskf0thlg3XQ441mnXgruoT2RTNIp3JC62aqW7DCWVAjplux8PyPo/ulZGbYrtA5S0uGYKe6uPvl8PmQiSx5YgzDL+ZHzMerEpoZ+xVG/97NueLjHGpEqpqubrY+cMwJ1Ube3te1LSAqZSvfdLn+9VCEiV1mtUe9NitBAqkvtWtREXWihrDDfh84DsvXNpz5Hm/5H37BJuleRPpbBPV+9f2f3wq4UGsrzGX69JhPUS2d86htv7UzXv3iNby6VS3OcXEp56LuO5rvU26NAj2ZmIXJvdfqtWtt5TG3SQeyFFbG4sY+TcI8t/7Ct8NbdlCfsfv81rTS3Ho5bXJTNAdsnzsuT0PpKueIWwwx47wRhzddAGZEqfrxhZxFHIr+kUwD9KqU8SptspSqlLTGcD4QkzzYUs4AbVIrKtSLG1gTu2IyQih3PuAURNejvKc7S85ymq378I/b+HX8SmwtcjebZ7ZIJPo1qvlPEAIC5rzyGPpQCupCWMy/zU6WZhF9VZD0ksx1vvYh9UYC37g1yvze68bwEpxJbjTQrq/IJ5kaQJSqmXErq6RzdlqAk5Zgrel9ZIDtk5JpQnmXtafdvRER+VUnvph9sapVQ0QQ90LH/z2SMixWWDLG4xjMsaODQngYs4ipsIyEPE+6YdTu0z5esJwFutdWV/xxw5b4Nmm6/3AM7r9HfUWl/BsaJ4lwV2OhWRkgdoa/fR+A/sWIH1w9rs4qZjNMA2VtLBtdOCY8yLJH+glFoqpWKl1A2A/0DxSMggGGP2xphzTChPUooITaU/5imAryImL+u2qZFNuTx8+Qemkf+Ycyt/a/KbxOGcN8ctGVxwLKhzfxyqOAFuu3pNIpCqqmT3mbrTyAstQjKu+bQ23lsNN9HamZbo2hMJ2D+McZOLSfGaFOUFdN71WUCnwKYYxbvyD2uz62JyTi3How6uTQJBKZWW/BgA/yIrLhVyLhMhwWKMiQG8821Hh8SYVtjyKTIP4r9KqTul1JWIw6jgZ6OU0kqpFNmmXN9N033wBLYMKyJxPC9ucG2X54TmhXQh7fh6vkT2pzoewWPkua5z6hMaCsgDXO6lzoqQOeVErs0u3aqV6zUTAO8Ljm9QM6xVxNrXklOekOU/Dn1zxZbjSUfXt70eeiLnBYviEDJyjDHJQZ5k0CG/xpifUon3H9+29MAZpicK68Iw1gK01nuttUtxqUvUF3xxxeN5oZbQqAqdTDseL8Xwa6IH8e615QbFuugY53DZEgbVQ20L6zwTNWuzu9uq1T2eT9anW7U6dxV80sKjLAfhHlkF1r2rsV0gBXVsN3Inu0kloj3q4vqEEEK6wxhzd1C5M+jNH3ktHzCtHEACXDOMtZQE1SLyVPr6pS4XlHYKlQV1OhAOg9ORuBo7uqPruPx9H7TWSduBtNapw5+mM09k23BWmyGJ5XjsclFp4VElIKOhBaRg86Zed1zQp6hPzqkUGCKEEDIijDE/jTERsgp+QWOMucKE8j0J7jHzNj1V9FRgx+XcKYayToWuNl1cnGdDbvB0plX6yIkE7G9GZSy+Qw/IISuwFhFbjicdj2O76aKOxyFkLEylqAeZMcaYS2R5klWFIMbOJSZUgXbGPAHYMIzVicThnAuXAjvSM7AqKmGKBXWmwn2HHmKX66QdjTUonfWJPER6RtYKaT1o4VGWs/BlbXbedtMkR7MoNOFhbXZpx8OlKI6hzkOmCJkS9HqQyXCQJ5kg0Dw8yY+MEH7/yLmzMcbsfRsRCAncmtvHqPYgTrGtRytEWC/l1+jgocPjNqoe75qhN12C3OTpRUQKKYq/PCMcedkcBeQ7aSHiE5sntY+JgJ5IMhdukX3h/ufbEEK6QnILI7jlWo2SAyGZgkIyRN5JX1PiQI0COzGq131xxeOhFtRxQgRjJD9LhJcrThHpQF/hrIA9LOAPISa9D1PYBWTewsN2vUGQgjq2iSXpejzJ9ywKh2KFVjIl7pHNCbFnOwjpHMmT3MCxCfQYMcbcIVsIhh6eOze+GGMS30YESOJwzpn0fyxEa73BRAvqlKG1Xmqtr7TWe/xuQXaB8AQkMHCV01DDmnsTkRKyWvSl8+tmchSQkW8BKcSW410X1Dmk6KZasLgOmQj3ACLJ1WHRBzJZjDEawFsEKsRESLK/YDhcS24uqUmNAjtl72/s8PzJhLIeVKz9F1kaVtCtjog7fXoiAUui6FatogMBadut8dUD0kZsOZ70OGZqOU5vJAmdXwJSwuX4pUMmjbRXOEegxWokLPKdbztIJdfGmNi3EYGTOJxTuKkiRXeqwmEnU1BHa30F4AfC9DaSlvQtIm3x3pcoF5D3AJx7SvbNVq02KF7k9lFQ5xDmRZIpcuiBBBjKSmaCFDiJEGghKQmPnELl2alCAdkNicM5C+kDeUzRsWOC90JqrV+KEC4qAElmQp+FdQC7J61slybvATmmWPHYcrzviWBvOb7seVxC+uI7gDgXkEqplyhv6UPIpJB7P5bqrWX9kEfJQeXZFCy2MyYoIDuiRoGdDZ4LzrjiOVMpqJOgXeXpB2Rr3J/402Fyh+IiMzG4VhgdvYpIafXxAPdQtdEJSMk/HKygziFrs7vbqlXRQ8s+xyWkJ4oWOce/EzILjDFXSqkUAYqxg8qzKQKzfaJQQHZPgmoR+UY8cj+BX6GsVcIq+II64oGtU3E6F84pgLsmobxa66juc0j/9O2JBLKbxmX34HptdnG/pjQithzvs6DOIUX9Nhl7TkLjgzGmyHPvq/jDrTEm8jS2E0qpn+ACfdKIGFuiusXV6BDb877FQdk+MT5J4SbSIVrrG621ixPk0BvpUnwq+FBWuH9vPwDQWuukR1uIR/rOiQTcyuSOVUACfgrqHLIvOigtRwgZO08A3hYJSM8FdRJP49ZhCosNUoG0ATlHgHmSBzme3/1aMlveUUD2SuJwzqGgqhKRwRfUkf6PLptGn6TlR9LR0OxKMEKGEJFVlURHKyClgmzRh6XvgjqH2Cac5UDjE9KUewDnUpWyiHhAWw55CqR/WuLbADIcEo4YXNGaKfTCDJAnAH8HMo+FTOJwzpmIJZeqrFPYGHTxtn7XWuuOx406vh7pgN5E5FatXm7VKkF5KOunsQpIweayH3IiYIVWEiJfjDHn4ql4hueCOomncWsh7x09PDNCREEEtz51oyL0XpgBcQtgKb07SY9orfdwm4M3qBZXUymo49JirtM0lRreTzIwbUVkYU6gFKNJUb5IvF+bnW45ft/YJoUhJ4K95Thd+2SMPAF47dDoOh7AFhsh7QYnvg0gwyLi4ByZWAiKg16YwdkeCJ+MMYftkUj/JA7nxKgWkcEX1BGWFY8/iPjukqTj65GOaCsin+2EHQjIql2DUe8qbNUqRnFRi+9rs9sPZUdJr0yX3SBChuQa2Q556nCuz4I6e09j10YW5cF5pUg7JEQ0AvDFty11McbsxXaGt3bHA7LNOe3bkLmhtXaZg88wj1BWF/ZdXkxyKllMcqR0Gs5aQ0Dm50ddjt8xtl2lZEgjhKIJjJ5IMhbyBU7sskOulNqABXXqMJfFBzlCPPpBhoiK4Pkb9Eq25Quy3PLUtyEzJmn5/OAL6tSgMweHCEj2hhwxTiLSRezVFZDCssa5gyGVT4t2lZ7WZucjpn1fcGzUnlwyC56QhVe5eh9z4n7MqSSUgjrHJL4NIP4Qb3SErFBVUBhj7sQr+QEBCmHP3ENSAxi+6p2k5fPntBG4kD6SjdFaRyK6awlIyZ0kA9KJJ9JBQNq+PJZdjN8DY/JCAvY2H/RGEl/koau6zpOkJ16dJsVdkngatxWygAyu/QPpDsmTjBBooSVp8bME72MXnpD11aX3cSTUKLBTxFQK6uS4eFS/aq1rp6yIeEwB/EAzR0nU4DmkBX+1vYCjgIwA/FPwWNR2/J4YQ1XWQ/aW4+fI3ntChuIagG6RVxh3Z0ptQt4NTsCwnlkjmwkbpZQG8NGzObUR+2Ol1BWyzyLznJ7zBdn8Ss/j+EjQbAN0KgV1clzDcj+LkLwCkBaF84rn8ByZ4yZC+zSXvLPI1N7z0dJWROYiplRArs3ubqtWt3j+pTE6T5r0hiy6ke+HLKhzhG3c0b1/ZLK0FY85cXtTGhFUQZ1jjDGpUuoeDGOfPcYYrZRKkXk3ioq/jZrcq6qUigBoUEwC3c2vpCe01jda6wfUFzohb14WcYPsNbnMPacAPgOAiLsnZOvZJt9jLt9/pwC+IvOE5sdutdZRg/GIA23DWd/AQUDK7/uCc8a4IIotx31OBHvLcVZoJX3ygKzC4v9J0Zx9m4uxoE5rprYYIQ2RMMdzBJgnmWOMSSVf8jXmWXznCZl4/F8X8ysZhLphqQ9TK6gjHr6m30ULNFv3PyBbm89xnhg1nVZnPeBYQAL2vL5lTzY0JbYc9xnTTrc8GZLvAN5KwZwuQ6vijq5Tl1AL6hxzAxYnIYKIjgiB5xkeiMm/EfhrcSTfnFtSPAZHXfE0yY0/iRkdagPrHsC5iPEp5ZZOAlcRuaxxzSIBCdjjqOtcu1e2arVBsYv+em123oQce0WSAfgO4B0yr+NGKkJ2BgvqtEfEPL9EyS+kn2SM7LMbNFLJNQbwf8iquU6tP2pfm3NkIKTATh1vWNKPJaMgQv9C8pPW+vwgv5EbqSOjaxF5D+DcInpsE+aYhJCtKutYF27MiSRNeUC26/8Wv4Vj0uPCJu7pui5MaTdY+zaAjA/xtP+NCSywRBhfGWOWyF7TF4QrKHvdnCNeSBzPu55ycRd5bRH6iR64BvA/fZDYKGPuZczg57mp0GU46z0yD+Te8rjNmzYKISRVZouqHz546g15TLC5L2QU3CJbjL1DloOTh1LdDLQjHg8wRhFBF9Q5Rl4L80LIM6RgzRIT+q4Q7+TlgaD8hHG/vnxz7lA49rk5RwZGa53ATcQk/VriH631T+kJ+RrtxeQ9sjXK/7TWsQjGojHzdkeuQrLwOqQblDGm8qStWiUoLy+fC8jSiXKrVkWD3a7NLqo0ome2ahUjq+p0zJe12dXud9M1W7VK8byK3dPa7EYhwkNCKVV904dHLix+Ituwyf/d+xZRUlDnm6fh300kH/IXSqkYxXPV3HnNvnoZ0kbjfckpQb9XSqmXyBaS+Y+vIn33yObZFMCdCHlCZonWOv9cnsu/L/H7s/mEP51Je/lJAdzV9dpKe5CNjLU8ejjNr20To6QbnETkHJACP8uCh+585kPmSOuRZ4JxbXbp8NYQQggh40FahizlJ8KfC9i25Jt0KWSDLmQRTgghXUARSQghhJDJIgIz5yWKazHs8Wfo2096FgkhxM7/A0GqJZ8+lrbTAAAAAElFTkSuQmCC" alt="DANO Miami Logo" />
+  <div class="kicker">Propuesta comercial B2B</div>
+  <h1>ICP, Buyer Persona y Funnel de Ventas para Administración de Edificios de Oficinas</h1>
+  <p class="lead">Estrategia de prospección para edificios corporativos en la zona norte de Quito, combinando Apollo.io, Google Ads y HubSpot Starter.</p>
+  <div class="footer">DANO Miami · Norte de Quito · Administración de edificios corporativos</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Objetivo</div>
+  <h2>Convertir un mercado difícil de identificar en una oportunidad comercial medible</h2>
+  <p>El reto principal es que las directivas de edificios no suelen estar publicadas en bases de datos comerciales. Por eso, el método recomendado no depende de “encontrar al presidente del edificio” desde el primer contacto, sino de construir una ruta indirecta y validada hacia el decisor.</p>
+  <div class="grid3">
+    <div class="card"><h3>1. ICP supuesto</h3><p>Definir qué edificios tienen mayor probabilidad de necesitar administración profesional.</p></div>
+    <div class="card gray"><h3>2. Contactos proxy</h3><p>Ubicar personas cercanas al edificio: propietarios, arrendatarios, gerentes, administradores, inmobiliarias y empresas instaladas.</p></div>
+    <div class="card black"><h3>3. Validación comercial</h3><p>Convertir respuestas en MQL, SQL, reuniones, cotizaciones y cierres.</p></div>
+  </div>
+  <div class="quote">No buscamos inicialmente a “la directiva”. Buscamos señales, referencias y puertas de entrada hacia edificios con dolor real.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">ICP principal</div>
+  <h2>Edificios corporativos de propiedad horizontal en el centro-norte y norte de Quito</h2>
+  <p><strong>Definición:</strong> edificios de oficinas con múltiples copropietarios, áreas comunes, personal operativo, proveedores externos y necesidad de control financiero, mantenimiento preventivo y comunicación ordenada.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Perfil ideal del edificio</h3>
+      <ul>
+        <li>Ubicación: La Carolina, Iñaquito, República del Salvador, Naciones Unidas, Portugal, 6 de Diciembre, El Batán, Bellavista y González Suárez.</li>
+        <li>20 a 80 oficinas o unidades.</li>
+        <li>6 a 20 pisos.</li>
+        <li>5 a 30 años de antigüedad.</li>
+        <li>Ascensores, parqueaderos, generador, bombas, cámaras, accesos y sistemas contra incendios.</li>
+      </ul>
+    </div>
+    <div class="card gray">
+      <h3>Condición comercial atractiva</h3>
+      <ul>
+        <li>Directiva activa o comité de copropietarios.</li>
+        <li>Presupuesto mensual recurrente.</li>
+        <li>Problemas visibles de mantenimiento o cartera.</li>
+        <li>Inconformidad con administrador actual.</li>
+        <li>Necesidad de transparencia y reportes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Segmento prioritario</div>
+  <h2>El mejor punto de entrada: edificios medianos con complejidad operativa</h2>
+  <div class="grid3">
+    <div class="metric"><span class="num">30–60</span><span>oficinas o unidades</span></div>
+    <div class="metric"><span class="num">+10</span><span>años de antigüedad</span></div>
+    <div class="metric"><span class="num">3–8</span><span>proveedores recurrentes</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Por qué este segmento</h3><p>Tiene suficiente complejidad para valorar una administración profesional, pero muchas veces no cuenta con procesos, reportes ni seguimiento formal.</p></div>
+    <div class="card gray"><h3>Dolor principal</h3><p>La directiva termina administrando: revisa pagos, atiende reclamos, persigue proveedores y explica problemas en asambleas.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Dolores del ICP</div>
+  <h2>Los problemas que deben activar la conversación comercial</h2>
+  <div class="grid3">
+    <div class="card"><h3>Finanzas poco claras</h3><ul><li>Estados de cuenta desordenados.</li><li>Gastos sin trazabilidad.</li><li>Presupuestos sin control.</li></ul></div>
+    <div class="card"><h3>Morosidad</h3><ul><li>Alícuotas vencidas.</li><li>Cobranza informal.</li><li>Falta de liquidez para mantenimiento.</li></ul></div>
+    <div class="card"><h3>Mantenimiento reactivo</h3><ul><li>Equipos críticos fallan.</li><li>No existe cronograma preventivo.</li><li>Proveedores no evaluados.</li></ul></div>
+    <div class="card gray"><h3>Comunicación dispersa</h3><ul><li>Reclamos por WhatsApp.</li><li>Propietarios desinformados.</li><li>Sin reportes mensuales.</li></ul></div>
+    <div class="card gray"><h3>Carga para directiva</h3><ul><li>El presidente opera como administrador.</li><li>Reuniones largas.</li><li>Desgaste personal.</li></ul></div>
+    <div class="card black"><h3>Riesgo documental</h3><ul><li>Actas incompletas.</li><li>Contratos desactualizados.</li><li>Reglamentos sin aplicación.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Buyer persona</div>
+  <h2>Presidenta o presidente de la directiva</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Perfil</h3>
+      <ul>
+        <li>42 a 58 años.</li>
+        <li>Profesional, empresario/a, gerente, abogado/a, contador/a o administrador/a.</li>
+        <li>Propietario/a de oficina o representante de una empresa propietaria.</li>
+        <li>Ocupa el cargo de forma voluntaria.</li>
+        <li>Usa WhatsApp, correo, Google, LinkedIn y referencias.</li>
+      </ul>
+    </div>
+    <div class="card gray">
+      <h3>Necesidad emocional y práctica</h3>
+      <p>Quiere delegar la operación sin perder control. Necesita información clara para no quedar expuesta frente a propietarios, arrendatarios y asamblea.</p>
+      <div class="quote" style="font-size:24px;margin-top:18px;">“Necesito que alguien se encargue del edificio, pero que yo pueda ver todo con claridad.”</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Problema de prospección</div>
+  <h2>¿Cómo identificar el ICP si no conocemos a las directivas?</h2>
+  <p>En este mercado, Apollo.io no debe usarse como una base directa de “presidentes de edificios”, porque ese dato casi nunca existe de forma pública o estructurada. Debe usarse como una herramienta de <strong>prospección indirecta</strong>.</p>
+  <div class="grid3">
+    <div class="card"><h3>1. Identificar edificios</h3><p>Crear un listado de edificios objetivo por ubicación, tamaño, uso corporativo y señales visibles de complejidad.</p></div>
+    <div class="card gray"><h3>2. Mapear empresas dentro</h3><p>Buscar compañías con dirección en esos sectores o edificios y contactar perfiles administrativos o gerenciales.</p></div>
+    <div class="card black"><h3>3. Llegar por referencia</h3><p>Preguntar por la persona encargada de administración, directiva, comité o propiedad horizontal.</p></div>
+  </div>
+  <div class="quote">La lógica correcta es: edificio objetivo → empresas/personas relacionadas → referencia interna → decisor real.</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Apollo.io</div>
+  <h2>Uso recomendado de Apollo para encontrar contactos proxy</h2>
+  <p>Apollo servirá para construir una base de contactos cercanos al ICP, no para garantizar que cada contacto sea decisor final. El objetivo será encontrar puertas de entrada confiables.</p>
+  <table>
+    <tr><th>Tipo de contacto en Apollo</th><th>Por qué sirve</th><th>Mensaje inicial</th></tr>
+    <tr><td>Gerentes administrativos / Office Managers</td><td>Conocen problemas de edificio, proveedores, seguridad, parqueaderos y mantenimiento.</td><td>“¿Con quién podría validar la administración del edificio donde opera su oficina?”</td></tr>
+    <tr><td>Gerentes generales / socios de empresas ubicadas en edificios corporativos</td><td>Pueden ser propietarios, arrendatarios influyentes o conocer a la directiva.</td><td>“Estamos diagnosticando edificios corporativos en la zona; ¿su edificio cuenta con administración externa?”</td></tr>
+    <tr><td>Inmobiliarias / brokers corporativos</td><td>Tienen relación con propietarios, arrendatarios y edificios con vacancia o problemas operativos.</td><td>“¿Trabajan con edificios que necesiten mejorar su administración?”</td></tr>
+    <tr><td>Constructoras / promotores / asset managers</td><td>Pueden referir edificios nuevos o edificios entregados a copropietarios.</td><td>“¿Tienen edificios corporativos que requieran administración o transición ordenada?”</td></tr>
+    <tr><td>Abogados / contadores de copropiedades</td><td>Suelen conocer conflictos de cartera, actas, asambleas y administración.</td><td>“¿Atienden edificios que requieran apoyo administrativo u operativo?”</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Apollo.io</div>
+  <h2>Proceso de búsqueda y validación en Apollo</h2>
+  <div class="process">
+    <div class="step"><h3>1. Zonas</h3><p>Filtrar Quito y priorizar sectores del norte corporativo: La Carolina, Iñaquito, Naciones Unidas, República del Salvador, Portugal, 6 de Diciembre, El Batán y Bellavista.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>2. Empresas</h3><p>Buscar empresas ubicadas en la zona: servicios profesionales, consultoras, salud, tecnología, inmobiliarias, constructoras, firmas legales y financieras.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>3. Cargos</h3><p>Priorizar cargos administrativos, gerenciales, facility, operaciones, propietarios, socios, real estate y office management.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>4. Enriquecimiento</h3><p>Validar dirección, edificio, teléfono, LinkedIn, correo y posibilidad de referir a directiva o administrador actual.</p></div>
+  </div>
+  <div class="note" style="margin-top:26px;"><p><strong>Meta de Apollo:</strong> generar 250 contactos por mes durante los primeros 3 meses, es decir, una base inicial estimada de 750 contactos. No todos serán decisores; la métrica clave será cuántos permiten identificar edificio, dolor y persona de decisión.</p></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">ICP supuesto → ICP validado</div>
+  <h2>Cómo convertir contactos indirectos en oportunidades reales</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Preguntas de calificación inicial</h3>
+      <ul>
+        <li>¿El edificio es de oficinas o mixto?</li>
+        <li>¿Tiene administración interna o externa?</li>
+        <li>¿Existe directiva o comité activo?</li>
+        <li>¿Han tenido problemas de cartera, mantenimiento o reportes?</li>
+        <li>¿Cuándo fue la última asamblea?</li>
+        <li>¿Quién revisa la gestión del administrador?</li>
+      </ul>
+    </div>
+    <div class="card gray">
+      <h3>Señales de MQL</h3>
+      <ul>
+        <li>Reconoce problemas con administración actual.</li>
+        <li>Puede identificar a directiva, presidente o tesorero.</li>
+        <li>Acepta recibir información o compartir contacto.</li>
+        <li>Hay asamblea, cambio de directiva o revisión de presupuesto próxima.</li>
+        <li>Existe interés en diagnóstico o segunda opinión.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Oferta de entrada</div>
+  <h2>Diagnóstico administrativo y operativo del edificio</h2>
+  <p>Para reducir fricción, la primera conversión no debe ser “contrate la administración”, sino “reciba un diagnóstico inicial”. Esto facilita el contacto con directivas que todavía no están listas para cambiar de proveedor.</p>
+  <div class="grid3">
+    <div class="card"><h3>Revisión financiera</h3><ul><li>Cartera</li><li>Presupuesto</li><li>Gastos recurrentes</li><li>Flujo de caja</li></ul></div>
+    <div class="card"><h3>Revisión operativa</h3><ul><li>Proveedores</li><li>Mantenimiento</li><li>Equipos críticos</li><li>Protocolos</li></ul></div>
+    <div class="card gray"><h3>Revisión de gobierno</h3><ul><li>Actas</li><li>Asambleas</li><li>Reglamento</li><li>Comunicación</li></ul></div>
+  </div>
+  <div class="quote">CTA recomendado: “Solicite un diagnóstico inicial para conocer el estado administrativo de su edificio.”</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Funnel de conversión</div>
+  <h2>De ICP ideal supuesto a cierres comerciales</h2>
+  <div class="funnel">
+    <div>
+      <div class="bar b1"><span>ICP ideal supuesto</span><span>Edificio objetivo</span></div>
+      <div class="bar b2"><span>MQL</span><span>Interés o dolor identificado</span></div>
+      <div class="bar b3"><span>SQL</span><span>Decisor o referencia validada</span></div>
+      <div class="bar b4"><span>Agendamiento</span><span>Reunión / diagnóstico</span></div>
+      <div class="bar b5"><span>Cotización</span><span>Propuesta enviada</span></div>
+      <div class="bar b6"><span>Cierre</span><span>Contrato firmado</span></div>
+    </div>
+    <div class="card gray">
+      <h3>Definiciones operativas</h3>
+      <ul>
+        <li><strong>ICP supuesto:</strong> edificio que calza por ubicación, tamaño y complejidad.</li>
+        <li><strong>MQL:</strong> contacto que reconoce problema o acepta información.</li>
+        <li><strong>SQL:</strong> existe edificio, dolor, posibilidad de decisión y siguiente paso.</li>
+        <li><strong>Agendamiento:</strong> reunión con directiva, tesorero, administrador o referente.</li>
+        <li><strong>Cotización:</strong> propuesta económica con alcance y plan de transición.</li>
+        <li><strong>Cierre:</strong> aprobación formal y contrato.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Proyección comercial</div>
+  <h2>Estimación de resultados con Apollo + Google Ads</h2>
+  <p>Las siguientes cifras son una proyección base para ordenar expectativas. Deben ajustarse con datos reales después del primer mes.</p>
+  <table>
+    <tr><th>Canal</th><th>Volumen estimado</th><th>MQL esperados</th><th>SQL estimados</th><th>Agendamientos</th><th>Cotizaciones</th><th>Cierres estimados</th></tr>
+    <tr><td>Apollo.io · mensual, meses 1 a 3</td><td>250 contactos/mes</td><td>20 MQL aprox./mes</td><td>10 SQL/mes</td><td>6 reuniones/mes</td><td>4 propuestas/mes</td><td>1–2 cierres/mes</td></tr>
+    <tr><td>Google Ads · mensual</td><td>$180/mes</td><td>10 MQL/mes</td><td>5–6 SQL</td><td>3–4 reuniones</td><td>2–3 propuestas</td><td>0.5–1 cierre/mes</td></tr>
+    <tr><td>Total primeros 3 meses</td><td>750 contactos + pauta</td><td>90 MQL</td><td>45–48 SQL</td><td>27–30 reuniones</td><td>18–21 propuestas</td><td>4–7 cierres potenciales</td></tr>
+  </table>
+  <p class="small">Supuestos: Google Ads con CPL estimado de $18 y 10 MQL mensuales; Apollo con 250 contactos mensuales durante los primeros 3 meses. Los cierres dependen de ticket, madurez del edificio, aprobación de asamblea y velocidad de decisión.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Google Ads</div>
+  <h2>Campaña recomendada con presupuesto diario de $6</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Campaña Search</h3>
+      <ul>
+        <li>Presupuesto: $6 diarios / $180 mensuales.</li>
+        <li>Objetivo: formularios de diagnóstico y llamadas.</li>
+        <li>Meta: 10 MQL mensuales.</li>
+        <li>Costo por lead estimado: $18.</li>
+      </ul>
+    </div>
+    <div class="card gray">
+      <h3>Grupos de anuncios</h3>
+      <ul>
+        <li>Administración de edificios Quito.</li>
+        <li>Administración de condominios oficinas.</li>
+        <li>Administrador propiedad horizontal Quito.</li>
+        <li>Mantenimiento y administración edificios.</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <tr><th>Tipo</th><th>Ejemplos</th></tr>
+    <tr><td>Keywords principales</td><td>administración de edificios quito, administración edificios de oficinas, administrador de propiedad horizontal, empresa administradora de edificios, administración de condominios quito</td></tr>
+    <tr><td>Keywords negativas</td><td>empleo, curso, gratis, pdf, salario, ley, definición, vivienda social, casas, arriendo, venta, alquiler</td></tr>
+    <tr><td>Landing page</td><td>Diagnóstico administrativo para edificios corporativos del norte de Quito.</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">HubSpot Starter</div>
+  <h2>CRM para seguimiento de prospección y ventas</h2>
+  <p>HubSpot Starter funcionará como el sistema central para registrar contactos, empresas, edificios, actividades, etapas del negocio y seguimiento comercial.</p>
+  <div class="grid3">
+    <div class="card"><h3>Base comercial</h3><ul><li>Contactos de Apollo.</li><li>Leads de Google Ads.</li><li>Empresas relacionadas.</li><li>Edificios identificados.</li></ul></div>
+    <div class="card gray"><h3>Pipeline</h3><ul><li>ICP supuesto.</li><li>MQL.</li><li>SQL.</li><li>Agendado.</li><li>Cotizado.</li><li>Cierre ganado/perdido.</li></ul></div>
+    <div class="card black"><h3>Gestión diaria</h3><ul><li>Tareas de llamada.</li><li>Secuencias manuales.</li><li>Plantillas de email.</li><li>Notas de reunión.</li><li>Recordatorios.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">HubSpot Starter</div>
+  <h2>Propiedades recomendadas para medir el avance comercial</h2>
+  <table>
+    <tr><th>Categoría</th><th>Propiedades sugeridas</th><th>Uso</th></tr>
+    <tr><td>Edificio</td><td>Nombre del edificio, sector, tipo, número estimado de oficinas, antigüedad, equipos críticos.</td><td>Validar encaje ICP.</td></tr>
+    <tr><td>Contacto</td><td>Rol, relación con edificio, nivel de influencia, canal de origen, fuente: Apollo / Google Ads / Referido.</td><td>Entender si es decisor, influenciador o puerta de entrada.</td></tr>
+    <tr><td>Dolor</td><td>Morosidad, mantenimiento, transparencia, comunicación, proveedor actual, cambio de directiva.</td><td>Priorizar oportunidades reales.</td></tr>
+    <tr><td>Venta</td><td>Etapa, próxima acción, fecha de reunión, probabilidad, valor estimado, objeción principal.</td><td>Controlar pipeline y forecast.</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Cadencia de seguimiento</div>
+  <h2>Proceso recomendado para convertir contactos en reuniones</h2>
+  <div class="process">
+    <div class="step"><h3>Día 1</h3><p>Email corto + LinkedIn o llamada. Objetivo: identificar si el edificio tiene administración o directiva.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>Día 3</h3><p>Segundo contacto con dolor específico: transparencia, cartera, mantenimiento o carga de directiva.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>Día 7</h3><p>Oferta de diagnóstico inicial o checklist de administración de edificios.</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><h3>Día 14</h3><p>Cierre suave: pedir referencia al presidente, tesorero, comité o administrador del edificio.</p></div>
+  </div>
+  <div class="note" style="margin-top:24px;"><p><strong>Regla:</strong> si el contacto no es decisor, no se descarta. Se registra como “puerta de entrada” y se solicita referencia específica.</p></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Mensajes comerciales</div>
+  <h2>Enfoque de comunicación para Apollo, email y landing</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Mensaje para contacto proxy</h3>
+      <p>“Hola, estamos realizando diagnósticos administrativos para edificios corporativos en el norte de Quito. ¿Con quién podría conversar para validar si su edificio requiere una revisión de administración, mantenimiento o reportes financieros?”</p>
+    </div>
+    <div class="card gray">
+      <h3>Mensaje para directiva</h3>
+      <p>“Ayudamos a directivas de edificios de oficinas a ordenar la administración, transparentar reportes, controlar proveedores y reducir reclamos sin que el presidente tenga que operar el edificio todos los días.”</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card black"><h3>CTA principal</h3><p>Solicite un diagnóstico inicial de la administración de su edificio.</p></div>
+    <div class="card"><h3>CTA secundario</h3><p>Reciba un checklist para evaluar si su edificio está correctamente administrado.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Presupuesto de herramientas</div>
+  <h2>Inversión mensual recomendada</h2>
+  <table>
+    <tr><th>Herramienta / canal</th><th>Uso</th><th>Costo mensual</th><th>Vigencia recomendada</th></tr>
+    <tr><td>Apollo.io Basic</td><td>Prospección B2B, búsqueda de contactos proxy, enriquecimiento y creación de base inicial.</td><td>$65</td><td>Solo meses 1 a 3</td></tr>
+    <tr><td>HubSpot Starter</td><td>CRM, pipeline, seguimiento de contactos, tareas, etapas y reportes básicos.</td><td>$10</td><td>Mensual permanente</td></tr>
+    <tr><td>Google Ads</td><td>Captación activa de MQL mediante campaña Search hacia diagnóstico.</td><td>$180</td><td>Mensual variable</td></tr>
+    <tr><th>Total meses 1 a 3</th><th></th><th>$255/mes</th><th>Incluye Apollo</th></tr>
+    <tr><th>Total desde mes 4</th><th></th><th>$190/mes</th><th>Sin Apollo, sujeto a actividad</th></tr>
+  </table>
+  <p class="small">Valores referenciales según presupuesto definido. No incluyen impuestos, implementación, creatividad, gestión de campañas, producción de landing ni administración comercial.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Plan de implementación</div>
+  <h2>Roadmap de 90 días</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>Mes 1 · Preparación</h3>
+      <ul><li>Definir listado de edificios objetivo.</li><li>Configurar HubSpot Starter.</li><li>Crear landing de diagnóstico.</li><li>Activar Google Ads.</li><li>Construir primera base en Apollo.</li></ul>
+    </div>
+    <div class="card gray">
+      <h3>Mes 2 · Validación</h3>
+      <ul><li>Contactar base Apollo.</li><li>Clasificar MQL y SQL.</li><li>Medir CPL de Google Ads.</li><li>Realizar reuniones iniciales.</li><li>Ajustar mensajes y filtros.</li></ul>
+    </div>
+    <div class="card black">
+      <h3>Mes 3 · Escalamiento</h3>
+      <ul><li>Completar la tercera base mensual de 250 contactos.</li><li>Optimizar keywords.</li><li>Crear casos de diagnóstico.</li><li>Enviar cotizaciones.</li><li>Definir presupuesto desde mes 4.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Entregables mensuales</div>
+  <h2>Alcance operativo antes de la cotización</h2>
+  <p>La gestión mensual debe enfocarse en construir una base comercial real, atraer demanda activa y convertir oportunidades en reuniones, cotizaciones y cierres medibles dentro de HubSpot.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Landing page recomendada</h3>
+      <ul>
+        <li>Modificación o rediseño de la landing page actual.</li>
+        <li>Opción recomendada: crear la web/landing dentro de HubSpot.</li>
+        <li>Ahorro en hosting: solo se mantiene el pago del dominio.</li>
+        <li>Formulario conectado directamente al CRM.</li>
+        <li>CTA principal: diagnóstico administrativo del edificio.</li>
+      </ul>
+    </div>
+    <div class="card gray">
+      <h3>2. CRM y seguimiento comercial</h3>
+      <ul>
+        <li>Configuración y mantenimiento del pipeline en HubSpot Starter.</li>
+        <li>Registro de contactos, empresas, edificios y negocios.</li>
+        <li>Actualización de etapas: MQL, SQL, agendado, cotizado y cierre.</li>
+        <li>Tareas de seguimiento y control de próximas acciones.</li>
+        <li>Reporte mensual de avance comercial.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card black">
+      <h3>3. Prospección con Apollo</h3>
+      <ul>
+        <li>Búsqueda de hasta 250 contactos por mes durante los primeros 3 meses.</li>
+        <li>Identificación de contactos proxy cercanos a edificios objetivo.</li>
+        <li>Depuración y clasificación por sector, empresa, cargo y probabilidad de acceso.</li>
+        <li>Carga o actualización de contactos relevantes en HubSpot.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4. Google Ads y optimización</h3>
+      <ul>
+        <li>Gestión de campaña Search con presupuesto de $6 diarios.</li>
+        <li>Revisión de términos de búsqueda y palabras negativas.</li>
+        <li>Optimización de anuncios hacia formularios y llamadas.</li>
+        <li>Medición de MQL, CPL y calidad de contactos generados.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Entregables mensuales</div>
+  <h2>Resumen de entregables incluidos</h2>
+  <table>
+    <tr><th>Entregable</th><th>Detalle</th><th>Frecuencia</th></tr>
+    <tr><td>Landing page / web en HubSpot</td><td>Rediseño, ajustes de copy, estructura de conversión, formulario y conexión al CRM. Recomendado para evitar costo de hosting y centralizar captación.</td><td>Setup inicial + ajustes mensuales</td></tr>
+    <tr><td>Pipeline HubSpot Starter</td><td>Etapas comerciales, propiedades clave, contactos, empresas, negocios, tareas y seguimiento.</td><td>Mensual</td></tr>
+    <tr><td>Base Apollo</td><td>Hasta 250 contactos mensuales durante los primeros 3 meses, enfocados en contactos proxy y posibles decisores/influenciadores.</td><td>Meses 1 a 3</td></tr>
+    <tr><td>Campaña Google Ads</td><td>Administración, optimización de keywords, anuncios, términos de búsqueda y conversiones.</td><td>Mensual</td></tr>
+    <tr><td>Gestión de MQL/SQL</td><td>Clasificación de contactos según encaje, dolor, acceso al decisor y probabilidad de oportunidad.</td><td>Mensual</td></tr>
+    <tr><td>Reporte comercial</td><td>Resumen de contactos, MQL, SQL, agendamientos, cotizaciones, cierres, CPL y recomendaciones.</td><td>Mensual</td></tr>
+  </table>
+  <p class="small">La creación de la landing dentro de HubSpot permite que los formularios, contactos, seguimiento y reportes queden integrados desde el inicio. El cliente solo necesita mantener activo su dominio.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Inversión de gestión</div>
+  <h2>Precio de la propuesta comercial</h2>
+  <div class="grid">
+    <div class="card redfill">
+      <h3>Fee mensual de gestión</h3>
+      <div class="big-number" style="color:white; margin-top:20px;">$600</div>
+      <p>Gestión estratégica y operativa de prospección, seguimiento comercial, optimización de campaña, control de CRM y reportes mensuales.</p>
+    </div>
+    <div class="card gray">
+      <h3>Forma de pago</h3>
+      <ul>
+        <li><strong>$300 en efectivo.</strong></li>
+        <li><strong>$300 en canje.</strong></li>
+        <li>Pago mensual recurrente.</li>
+        <li>No incluye inversión publicitaria ni herramientas externas.</li>
+      </ul>
+    </div>
+  </div>
+  <table>
+    <tr><th>Concepto</th><th>Valor</th><th>Observación</th></tr>
+    <tr><td>Gestión mensual</td><td>$600/mes</td><td>$300 efectivo + $300 canje</td></tr>
+    <tr><td>Herramientas meses 1 a 3</td><td>$255/mes</td><td>Apollo + HubSpot Starter + Google Ads</td></tr>
+    <tr><td>Herramientas desde mes 4</td><td>$190/mes</td><td>HubSpot Starter + Google Ads, variable según actividad</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="kicker">Conclusión</div>
+  <h2>La estrategia combina precisión local, prospección indirecta y seguimiento disciplinado</h2>
+  <div class="grid">
+    <div class="card redfill">
+      <h3>Idea central</h3>
+      <p>El ICP no se identifica solamente por una base de datos. Se construye mediante señales de edificio, contactos proxy, validación de dolor y seguimiento en CRM.</p>
+    </div>
+    <div class="card gray">
+      <h3>Prioridad comercial</h3>
+      <ul>
+        <li>Detectar edificios con problemas reales.</li>
+        <li>Conseguir referencias hacia directiva.</li>
+        <li>Vender diagnóstico antes que contrato completo.</li>
+        <li>Medir todo en HubSpot.</li>
+        <li>Optimizar Google Ads según CPL y calidad de MQL.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote">Objetivo de los primeros 90 días: transformar contactos dispersos en una base validada de edificios, decisores y oportunidades comerciales reales.</div>
+  <div class="footer">DANO Miami · Presentación estratégica</div>
+</section>
+
+</div>
+</body>
+</html>
